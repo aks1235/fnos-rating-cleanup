@@ -1,0 +1,11 @@
+[project]
+name = "fnos-rating-cleanup"
+version = "0.1.0"
+description = "飞牛挂载网盘 TMDB 评分批量清理低分影视资源命令行工具"
+requires-python = ">=3.13"
+dependencies = [
+    "requests>=2.32.0",
+]
+
+[tool.uv]
+package = false

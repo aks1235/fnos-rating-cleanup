@@ -1,0 +1,20 @@
+services:
+  rating-cleanup:
+    build: .
+    container_name: fnos-rating-cleanup
+    # 非常驻,按需运行
+    profiles: ["manual"]
+    environment:
+      - TMDB_API_KEY=${TMDB_API_KEY:-}
+      - MEDIA_ROOT=/media/cloud/影视
+      - SCAN_CATEGORIES=电影,剧集,动漫
+      - MIN_RATING=7.0
+      - CACHE_DIR=/data
+      - OUTPUT_DIR=/output
+    volumes:
+      # 飞牛挂载的夸克网盘 -> 容器内 /media/cloud(rw: execute 删除需要)
+      - /vol02/1000-1-0519e45a:/media/cloud:rw
+      # TMDB 缓存持久化
+      - ./data:/data:rw
+      # 清单 + 删除日志输出到宿主可审
+      - ./output:/output:rw

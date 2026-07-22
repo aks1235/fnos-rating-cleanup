@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# uv
+.uv/
+
+# 运行时产物（不应入库）
+data/
+output/
+*.log
+tmdb_cache.json
+cleanup_list.txt
+
+# 本地环境
+.env
+.env.*
+!.env.example
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+.DS_Store
